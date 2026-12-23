@@ -8,10 +8,15 @@ class LoginPage {
     this.loginButton = page.getByRole("button", { name: "Login" });
   }
 
-  async open() {
-    await this.page.goto("https://www.saucedemo.com");
-  }
+//1st way
 
+// async open() {
+//     await this.page.goto("https://www.saucedemo.com");
+
+//2nd way
+  async open(path='/') {                //here url in config.js file in the base url section
+    await this.page.goto(path);
+  }
   async login(username, password) {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
