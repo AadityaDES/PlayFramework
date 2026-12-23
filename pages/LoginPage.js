@@ -1,7 +1,9 @@
+import {BasePage} from "./BasePage";
+
 // pages/LoginPage.js  — VERSION 1 (basic)
-class LoginPage {
+export class LoginPage extends BasePage {
   constructor(page) {
-    this.page = page;
+    super(page);
     // Locators live HERE, not in the test
     this.usernameInput = page.getByPlaceholder("Username");
     this.passwordInput = page.locator("#password");
@@ -17,11 +19,12 @@ class LoginPage {
   async open(path='/') {                //here url in config.js file in the base url section
     await this.page.goto(path);
   }
-  async login(username, password) {
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    async login(username, password) {
+    await this.fill(this.usernameInput, username); // reused, with wait built in
+    await this.fill(this.passwordInput, password);
+    await this.click(this.loginButton);
   }
+
 }
 
 export default LoginPage;
